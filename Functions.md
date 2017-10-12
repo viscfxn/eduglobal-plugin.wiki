@@ -8,11 +8,11 @@
 
 #### **`$edu_db`**
 
-(string)(required) - Shorthand name of the eduglobal database table (table name without the 'wp_eduglobal_' prefix). Can be 'forms', 'fields', 'subs', 'users', or 'interns'. Default: none
+(string)(required) - Shorthand name of the eduglobal database table. Can be 'forms', 'fields', 'subs', 'users', or 'interns'. Default: none
 
 #### **`$sort_by`**
 
-(string/array)(optional) - Name of the column within the $edu_db table that you would like to sort the results by. Sorting occurs in ascending order by default so to sort in descending order, use an array structured as: array('column_name','DESC'). Default: 'primary'
+(string/array)(optional) - Name of the table column to sort the results by in ascending order. To sort in descending order, use an array structured as: array('column_name','DESC'). Default: 'primary'
 
 #### **`$logic`**
 
