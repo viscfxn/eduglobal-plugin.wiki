@@ -232,4 +232,4 @@ This table stores data about internships assigned based on application submissio
  
 #### **`codice`**
 
-(varchar)(255) - An encrypted value of an intern's 'codice fiscale' (Italian fiscal code). This is a tax code that students must obtain prior to their internship.
+(longtext) - An encrypted value of an intern's 'codice fiscale' (Italian fiscal code). This is a tax code that students must obtain prior to their internship.
