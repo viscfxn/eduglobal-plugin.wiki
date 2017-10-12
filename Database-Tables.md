@@ -1,3 +1,5 @@
+All data relating to forms on the site as well as applicant/internship information is stored in the following tables:
+
 **[wp_eduglobal_forms](#wp_eduglobal_forms)**
 
 **[wp_eduglobal_fields](#wp_eduglobal_fields)**
