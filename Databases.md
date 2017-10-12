@@ -1,49 +1,59 @@
+**[wp_eduglobal_forms](#wp_eduglobal_forms)**
+
+**[wp_eduglobal_fields](#wp_eduglobal_fields)**
+
+**[wp_eduglobal_users](#wp_eduglobal_users)**
+
+**[wp_eduglobal_subs](#wp_eduglobal_subs)**
+
+**[wp_eduglobal_interns](#wp_eduglobal_interns)**
+
 # wp_eduglobal_fields
 
 This table stores all fields data for eduglobal forms.
 
 ## Columns:
 
-**`id`**
+#### **`id`**
 
 (integer) - Identifies each unique field. Auto-increments.
 
-**`form_id`**
+#### **`form_id`**
 
 (integer) - Identifies which form the field belongs to.
 
-**`order`**
+#### **`order`**
 
 (integer) - Indicates the order in which the field appears within the form.
 
-**`label`**
+#### **`label`**
 
 varchar(255) - The field label, printed above the field input.
 
-**`req`**
+#### **`req`**
 
 varchar(10) - Text value of 'true' or 'false' indicating whether the field is required or not 
 
-**`type`**
+#### **`type`**
 
 varchar(20) - The field type.
 
-**`classes`**
+#### **`classes`**
 
 varchar(1200) - Custom classes to add to the field's wrapper when displayed in its form.
 
-**`store_as`**
+#### **`store_as`**
 
 varchar(120) - Identifies the field as containing important info relating to the database.
 
-**`bootstrap`**
+#### **`bootstrap`**
 
 longtext - A serialized array of bootstrap 'col-' classes to be applied to the field's wrapper when displayed in its form.				
 
-**`data`**
+#### **`data`**
 
-longtext - Additional miscellaneous data for the field. Typically
+longtext - A serialized array of any additional data for the field. Typically used to store info about a button field, mainly what action(s) should be taken upon clicking the button.
  
-**`notes`**
+#### **`notes`**
 
-longtext - can add a note within the field label or after the field input
+longtext - A serialized array of data that store information about notes a field may have within its label or after the field input.
