@@ -16,10 +16,20 @@
 
 #### **`$logic`**
 
-(string)(optional) - This variable is used in conjunction with the $conditions parameter to filter the returned data. Can be 'and', 'or', or 'and_or'. Use 'and' to only return data that matches all of the rules listed in $conditions. Use 'or' to return data that matches at least one of the rules listed in $conditions. Use 'and_or' to return data that matches all rules in the 'and' array in $conditions and matches at least one of the rules in the 'or' array in $conditions. For filtering to work, both $logic and $conditions have to be set. Default: 'none'
+(string)(optional) - This parameter is used in conjunction with the $conditions parameter to filter the returned data. Can be 'and', 'or', or 'and_or'. Use 'and' to only return data that matches all of the rules listed in $conditions. Use 'or' to return data that matches at least one of the rules listed in $conditions. Use 'and_or' to return data that matches all rules in the 'and' array in $conditions and matches at least one of the rules in the 'or' array in $conditions. For filtering to work, both $logic and $conditions have to be set. Default: 'none'
 
 #### **`$conditions`**
 
-(array)(optional) - This variable is used in conjunction with the $logic parameter to filter the returned data. It is a multidimensional array that indicates what rule(s) the data must fit to be returned. If $logic is set to 'and' or 'or', the main indices are one or both of the following: 'is' and 'is_not'. Each index must point to a sub-array that is indexed by the column name(s) used to match values. Finally, each column name index points to either a string or array that indicates which values pass the rule. 
+(array)(optional) - This parameter is used in conjunction with the $logic parameter to filter the returned data. It is a multidimensional array that indicates what rule(s) the data must fit to be returned. If $logic is set to 'and' or 'or', the main indices are one or both of the following: 'is' and 'is_not'. Each index must point to a sub-array that is indexed by the column name(s) used to match values. Finally, each column name index points to either a string or array that indicates which values pass the rule. Default: 'none'
 
-Can be 'and', 'or', or 'and_or'. Use 'and' to only return data that matches all of the rules listed in $conditions. Use 'or' to return data that matches at least one of the rules listed in $conditions. Use 'and_or' to return data that matches all rules in the 'and' array in $conditions and matches at least one of the rules in the 'or' array in $conditions. For filtering to work, both $logic and $conditions have to be set. Default: 'none'
+#### **`$index_by`**
+
+(string)(optional) - Determines what the returned array will be indexed by. You can use the name of any column in the table to return an associative array or 'int' to return	a numeric array. Default 'int'
+
+#### **`$formats`**
+
+(array)(optional) - Determines how certain data is printed. (ex: dates in the database are stored as YYYY-MM-DD but printed as m/d/yy or d/m/yy if the desired result is European formatting)
+
+## Returns
+
+A serialized array of data or false if no matching data exists.
