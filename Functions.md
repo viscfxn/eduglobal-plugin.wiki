@@ -209,3 +209,112 @@ For these examples, let's pretend the **wp_eduglobal_users** and **wp_eduglobal_
 		</tr>
 	</tbody>
 </table>
+
+### Example 1:
+
+Say you wanted to list all of the 2020 applicants names, universities, and availability, sorted by their availability start date.
+
+Since availability is stored in the wp_eduglobal_subs table and names/university is stored in the wp_eduglobal_users table, you will need to use two instances of the eduglobal_get_db.
+
+First, retrieve the availability using the following parameters:
+
+#### **`$edu_db = 'subs';`**
+
+#### **`$sort_by = 'avail_start';`**
+
+#### **`$logic = 'and';`**
+
+#### **`$conditions = array('is'=>array('year'=>2020));`**
+
+#### **`$return_db = array('avail_start','avail_end');`**
+
+#### **`$index_by = 'user_id';`**
+
+Thus, your call would look like this:
+
+````
+<?php
+
+$conds = array('is'=>array('year'=>2020));
+$returns = array('avail_start','avail_end');
+
+$user_availability = unserialize(get_eduglobal_db('subs','avail_start','and',$conds,$returns,'user_id'));
+
+if($user_availability){
+	// Now get a list of the user_ids included in results
+	$user_ids = array_keys($user_availability);
+}
+
+?>
+````
+
+Now, to retrieve the applicant names and universities, you would use the following parameters:
+
+#### **`$edu_db = 'users';`**
+
+#### **`$sort_by = 'user_id';`**
+
+The $sort_by parameter isn't really relevant in this case so it could be whatever.
+
+#### **`$logic = 'or';`**
+
+#### **`$conditions = array('is'=>array('user_id'=>$user_ids));`**
+
+Notice that the logic and conditions are set so that only the users contained in the $user_availability array are returned. The $user_ids array was set in the code block above.
+
+#### **`$return_db = 'all';`**
+
+Alternatively, $return_db could be: array('first_name','last_name','university');
+
+#### **`$index_by = 'user_id';`**
+
+Okay, now here is the full code:
+
+````
+<?php
+
+$conds = array('is'=>array('year'=>2020));
+$returns = array('avail_start','avail_end');
+
+$user_availability = unserialize(get_eduglobal_db('subs','avail_start','and',$conds,$returns,'user_id'));
+
+if($user_availability){
+	// Now get a list of the user_ids included in results
+	$user_ids = array_keys($user_availability);
+	
+	// Here is the new stuff:
+	$u_conds = array('is'=>array('user_id'=>$user_ids));
+	$user_info = unserialize(get_eduglobal_db('users','user_id','or',$u_conds,'all','user_id'));
+
+	// Make sure data was returned:
+	if($user_info){
+		// Since the data is sorted correctly in $user_availability, this is the array used for the foreach loop:
+		foreach($user_availability as $user_id => $dates){
+			// Get the availability:
+			$start = $dates['avail_start'];
+			$end = $dates['avail_end'];
+			// Format it nicely for printing:
+			$date_range = $start . ' - ' . $end;
+
+			// Now get the other info using the $user_id in referencing the $user_info array.
+			$first_name = $user_info[$user_id]['first_name'];
+			$last_name = $user_info[$user_id]['last_name'];
+			$name = $first_name . ' ' . $last_name;
+			$university = $user_info[$user_id]['university'];
+
+			// And print the data:
+			echo '<p>' . $name . ' of ' . $university . ' is available from: ' . $date_range . '.</p>';
+		}
+	}
+}
+
+?>
+````
+
+The end result would look like this:
+
+<p>Eric Foreman of Johns Hopkins University is available from 1/1/20 - 12/31/20</p>
+<p>Ellen Degeneres of University of New Orleans is available from 1/26/20 - 9/8/20</p>
+<p>Bruce Wayne of Gotham University is available from 3/13/20 - 6/20/20</p>
+<p>Harvey Dent of Gotham University is available from 3/17/20 - 10/4/20</p>
+<p>Gregory House of Johns Hopkins University is available from 4/27/20 - 12/25/20</p>
