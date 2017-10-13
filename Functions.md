@@ -147,7 +147,7 @@ For these examples, let's pretend the **wp_eduglobal_users** and **wp_eduglobal_
 			<td>2020</td>
 			<td>2018-08-01 11:16:04</td>
 			<td>5</td>
-			<td>complete</td>
+			<td>pending</td>
 			<td>Any</td>
 			<td>Neuro</td>
 			<td>2020-01-01</td>
@@ -160,7 +160,7 @@ For these examples, let's pretend the **wp_eduglobal_users** and **wp_eduglobal_
 			<td>2020</td>
 			<td>2018-10-31 12:22:53</td>
 			<td>1</td>
-			<td>complete</td>
+			<td>pending</td>
 			<td>Rehab, Outpatient</td>
 			<td>Cardio-Pulm</td>
 			<td>2020-03-13</td>
@@ -186,7 +186,7 @@ For these examples, let's pretend the **wp_eduglobal_users** and **wp_eduglobal_
 			<td>2020</td>
 			<td>2019-04-01 13:55:36</td>
 			<td>2</td>
-			<td>complete</td>
+			<td>pending</td>
 			<td>Any</td>
 			<td>Any</td>
 			<td>2020-01-26</td>
