@@ -295,9 +295,8 @@ if($user_availability){
 
 	if($user_info){
 
-		// Since the data is sorted correctly in
-		// $user_availability, this is the array
-		// used for the foreach loop:
+		// Since the data is sorted correctly in $user_availability, this
+		// is the array used for the foreach loop:
 
 		foreach($user_availability as $user_id => $dates){
 
@@ -310,8 +309,7 @@ if($user_availability){
 
 			$date_range = $start . ' - ' . $end;
 
-			// Now get the other info using
-			// the $user_id in referencing
+			// Now get the other info using the $user_id in referencing
 			// the $user_info array.
 
 			$first_name = $user_info[$user_id]['first_name'];
