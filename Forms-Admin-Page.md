@@ -120,7 +120,7 @@ If you want to add a possible document type, you will need to add it in the fiel
 
 ### Editing a Header field
 
-The blue header field technically does have a 'label' input that is simply the header text to be printed in <h2> tags within a field wrapper that always spans the full form width (all bootstrap col- classes are set to 12). Hover over a header bar to see/edit the header text.
+The blue header field technically does have a 'label' input that is simply the header text to be printed in h2 tags within a field wrapper that always spans the full form width (all bootstrap col- classes are set to 12). Hover over a header bar to see/edit the header text.
 
 ### Editing a Button field
 
