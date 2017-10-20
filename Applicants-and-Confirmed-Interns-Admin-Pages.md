@@ -1,4 +1,4 @@
-The 'Interns' tab displays a page with a table of all applicants of a specific internship year. There are options to [sort and filter](#sort-and-filter) the table, update interns inline, and perform mass actions on multiple selected interns.
+These pages display a table of all applicants of a specific internship year (or all confirmed, approved interns). There are options to [sort and filter](#sort-and-filter) the table, update interns inline, and perform mass actions on multiple selected interns.
 
 ## Default View
 
