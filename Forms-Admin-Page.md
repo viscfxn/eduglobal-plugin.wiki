@@ -16,25 +16,18 @@ Here, you can set a keyword to easily reference the form in shortcodes (so you d
 
 Click the 'Advanced Options' link to toggle more choices such as setting the form method and/or a redirect/message to display upon successful form submission.
 
-Method is helpful in determining how the form should be validated and what actions should be performed on form submission.
+**Method** is helpful in determining how the form should be validated and what actions should be performed on form submission.
  ('method' column of the [wp_eduglobal_forms](https://github.com/viscfxn/eduglobal-plugin/wiki/Database-Tables/#wp_eduglobal_forms) db table.
 
 Example Methods:
-Create User is unique to Register form
-Check Credentials is unique to Login form
-Change User Info can be used on any form that has fields with a 'store_as' value such as Change Profile Picture ***** See store_as info
-Send Email denotes that the form's main purpose is to send an email
-You may set the email options when you add a 'button' field to the form
-***** See button field type
-Update Application is unique to the Application Form. It first encrypts
-and saves any submission data then updates and user info defined within
-the form ***** See store_as
+
+* Create User is unique to Register form
+* Check Credentials is unique to Login form
+* Change User Info can be used on any form that has [fields with a 'store_as' value](https://github.com/viscfxn/eduglobal-plugin/wiki/Database-Tables/#wp_eduglobal_fields) such as Change Profile Picture
+* Send Email denotes that the form's main purpose is to send an email. You may set the email options when you add a 'button' field to the form (See the fields-dialog.php file description in the [Plugin File Directory](https://github.com/viscfxn/eduglobal-plugin/wiki/Plugin-File-Directory)
+* Update Application is unique to the Application Form. It first encrypts and saves any submission data then updates any user info defined within the form
 			
-		Redirect on Success refers to what page the user will be redirected to when
-		the form is successfully submitted (no errors) ***** See validate
-		Stored as page_id ('on_success' column of wp_eduglobal_forms) ***** See db's
-		Only pages with a parent page of 'User' can be selected
+**Redirect on Success** refers to what page the user will be redirected to when the form is successfully submitted (no errors). Stored as the page_id ('on_success' column of [wp_eduglobal_forms](https://github.com/viscfxn/eduglobal-plugin/wiki/Database-Tables/#wp_eduglobal_forms)) Only pages with a parent page of 'User' can be selected.
 		
-		Message on Success is a WYSIWYG editor. Click the 3 bars icon next to the
-		label to display all wysiwyg toolbar options
-		('message' column of wp_eduglobal_forms) ***** See how messages work..?
+**Message on Success** is a WYSIWYG editor. Click the 3 bars icon next to the label to display all wysiwyg toolbar options
+('message' column of [wp_eduglobal_forms](https://github.com/viscfxn/eduglobal-plugin/wiki/Database-Tables/#wp_eduglobal_forms))
